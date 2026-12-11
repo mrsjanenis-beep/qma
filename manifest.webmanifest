@@ -1,0 +1,31 @@
+{
+  "name": "คิวมา",
+  "short_name": "คิวมา",
+  "description": "ระบบหลังบ้านหลายร้าน: คิว เรตการ์ด ใบเสร็จ รายรับ",
+  "lang": "th",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#cde8f0",
+  "theme_color": "#cde8f0",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
