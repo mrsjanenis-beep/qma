@@ -333,9 +333,9 @@ function loadLocal(){try{const j=JSON.parse(localStorage.getItem('sd_data')||'{}
 function saveLocal(){try{localStorage.setItem('sd_data',JSON.stringify(D))}catch(e){}}
 const CFG=window.QMA_CONFIG||{};let sb=null,session=null,offline=false,pubTimer=null,rt=null;
 const online=()=>!!(sb&&session);
-const rowOf=(c,o)=>({id:o.id,shop_id:c==='shops'?o.id:o.shopId,data:JSON.parse(JSON.stringify(o)),updated_at:new Date().toISOString()});
+const rowOf=(c,o)=>{const r={id:o.id,data:JSON.parse(JSON.stringify(o)),updated_at:new Date().toISOString()};if(c!=='shops')r.shop_id=o.shopId;return r};
 async function put(c,o){o.id=o.id||uid();const i=D[c].findIndex(x=>x.id===o.id);if(i>=0)D[c][i]=o;else D[c].push(o);render();
-  if(online()){const{error}=await sb.from(c).upsert(rowOf(c,o));if(error){console.error(error);toast(t("บันทึกไม่สำเร็จ — บัญชีนี้ไม่มีสิทธิ์แก้ไข"))}}else saveLocal();return o}
+  if(online()){const{error}=await sb.from(c).upsert(rowOf(c,o));if(error){console.error(error);toast(t("บันทึกไม่สำเร็จ")+': '+(error.message||error.code||''))}}else saveLocal();return o}
 async function del(c,id){D[c]=D[c].filter(x=>x.id!==id);render();if(online()){const{error}=await sb.from(c).delete().eq('id',id);if(error){console.error(error);toast(t("ลบไม่สำเร็จ"))}}else saveLocal()}
 async function loadAll(){setConn('wait');
   const res=await Promise.all(C.map(c=>sb.from(c).select('id,data')));
